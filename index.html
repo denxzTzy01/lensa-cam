@@ -64,7 +64,7 @@ summary{font-weight:700;cursor:pointer}footer{padding-top:56px;padding-bottom:30
       </div>
     </div>
     <p id="soon"><a class="btn" href="#">Dapatkan saat rilis</a></p>
-    <p id="dl" style="display:none"><a class="btn" href="https://www.mediafire.com/file/1v0ddcus2vzk92c/lensacam.apk/file">Unduh APK</a></p>
+    <p id="dl" style="display:none"><a class="btn" href="#">Unduh APK</a></p>
   </section>
 
   <section>
@@ -109,6 +109,7 @@ summary{font-weight:700;cursor:pointer}footer{padding-top:56px;padding-bottom:30
       document.getElementById('cd').style.display = 'none';
       document.getElementById('soon').style.display = 'none';
       document.getElementById('dl').style.display = 'block';
+      document.querySelector('#dl a').onclick = function(e){ e.preventDefault(); location.href = atob('aHR0cHM6Ly93d3cubWVkaWFmaXJlLmNvbS9maWxlLzF2MGRkY3VzMnZ6azkyYy9sZW5zYWNhbS5hcGsvZmlsZQ=='); };
     }
     document.getElementById('d').textContent = d;
     document.getElementById('h').textContent = h;
