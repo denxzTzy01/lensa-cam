@@ -124,5 +124,114 @@ summary{font-weight:700;cursor:pointer}footer{padding-top:56px;padding-bottom:30
 })();
 </script>
 
+<!-- TAMPILAN BARU: tempel semua ini tepat di atas </body> -->
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:Figtree,sans-serif}
+header{position:sticky;top:0;z-index:9;background:var(--bg);gap:8px;padding:12px 14px}
+header>img{display:none}
+header b{font:800 clamp(13px,3.8vw,19px) Unbounded,sans-serif;letter-spacing:-.05em;text-transform:uppercase;margin:0}
+header .ver{font:12px 'Space Mono',monospace;color:var(--mute);margin-right:auto}
+header .ic{width:40px;height:40px;flex:none;padding:0;display:grid;place-items:center;border-color:var(--mute)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:2px}
+header .lang button{border:0;padding:7px 10px;color:var(--mute)}
+header .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+#menu{position:absolute;top:100%;right:14px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:8px;min-width:180px}
+#menu[hidden]{display:none}
+header #menu a{display:block;border:0;font-size:15px;padding:10px 12px}
+.hero{min-height:calc(100vh - 66px);min-height:calc(100svh - 66px);justify-content:flex-start;padding:36px 0 28px;gap:22px}
+.hero .meta{font:13px/2.3 Figtree,sans-serif;letter-spacing:.24em;margin-bottom:auto}
+.hero h1{font:900 clamp(34px,11vw,70px)/1.1 Unbounded,sans-serif;letter-spacing:-.06em;text-shadow:-3px -3px 0 var(--sh),-6px -6px 0 var(--line),-9px -9px 0 var(--line)}
+.hero p{font-size:17px;max-width:34em}
+.hero .pill{display:flex;align-items:center;gap:10px;font-size:13px;padding:12px 18px}
+.hero .pill svg{flex:none}
+.cue{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-decoration:none;color:var(--mute);font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+.cue i{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font:20px sans-serif}
+h2{font-family:Unbounded,sans-serif;font-size:24px;letter-spacing:-.04em}
+section{scroll-margin-top:76px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:359px){header .ver{font-size:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>
+(function(){
+  var VER = 'v1.0.0'; // ganti dengan versi aplikasimu
+  function $(q){ return document.querySelector(q); }
+  function all(q){ return document.querySelectorAll(q); }
+  function svg(d){ return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'; }
+
+  var head = $('header'), theme = $('#theme'), old = $('header a[href="#rilis"]');
+  if (old) old.remove();
+  $('header b').insertAdjacentHTML('afterend', '<span class="ver">'+VER+'</span>');
+  theme.className = 'ic';
+  theme.setAttribute('aria-label', 'Tema');
+  theme.innerHTML = svg('M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19');
+  head.insertAdjacentHTML('beforeend',
+    '<div class="lang"><button type="button" data-l="id">ID</button><button type="button" data-l="en">EN</button></div>'+
+    '<button type="button" class="ic" id="mb" aria-label="Menu" aria-expanded="false">'+svg('M4 7h16M4 12h16M4 17h16')+'</button>'+
+    '<nav id="menu" hidden><a href="#rilis"></a><a href="#layar"></a><a href="#fitur"></a><a href="#faq"></a></nav>');
+
+  var sec = all('main>section');
+  sec[2].id = 'layar'; sec[3].id = 'fitur'; sec[4].id = 'faq';
+
+  $('.hero .meta').textContent = VER.toUpperCase()+' • ANDROID 8.0+';
+  $('.hero .pill').innerHTML = svg('M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4')+'<span></span>';
+  $('.hero').insertAdjacentHTML('beforeend', '<a class="cue" href="#rilis"><span></span><i aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5l6 6 6-6"/><path d="M6 13l6 6 6-6"/></svg></i></a>');
+
+  // [selector, Indonesia, English]
+  var T = [
+    ['.hero p','Kamera Android yang ringan dan cepat. Buka, jepret, selesai, tanpa iklan yang mengganggu.','A light, fast Android camera. Open, shoot, done, with no ads in the way.'],
+    ['.pill span','Situs resmi • Belum rilis di Play Store','Official site • Not on the Play Store yet'],
+    ['.cue span','Gulir untuk jadwal rilis & countdown','Scroll for release date & countdown'],
+    ['#menu a[href="#rilis"]','Rilis','Release'],
+    ['#menu a[href="#layar"]','Tampilan','Screenshots'],
+    ['#menu a[href="#fitur"]','Fitur','Features'],
+    ['#menu a[href="#faq"]','Tanya jawab','FAQ'],
+    ['#rilis h2','Rilis','Release'],
+    ['#cdl','Hitung mundur','Countdown'],
+    ['.u:nth-child(1) span','Hari','Days'],
+    ['.u:nth-child(2) span','Jam','Hours'],
+    ['.u:nth-child(3) span','Menit','Mins'],
+    ['.u:nth-child(4) span','Detik','Secs'],
+    ['#soon a','Dapatkan saat rilis','Get it at launch'],
+    ['#dl a','Unduh APK','Download APK'],
+    ['#layar h2','Tampilan APK','Screenshots'],
+    ['#fitur h2','Fitur','Features'],
+    ['.f:nth-of-type(1) h3','Cepat','Fast'],
+    ['.f:nth-of-type(1) p','Buka kamera dalam sekejap.','The camera opens in an instant.'],
+    ['.f:nth-of-type(2) h3','Ringan','Lightweight'],
+    ['.f:nth-of-type(2) p','Ukuran kecil, hemat baterai.','Small size, easy on the battery.'],
+    ['.f:nth-of-type(3) h3','Tanpa Iklan','No Ads'],
+    ['.f:nth-of-type(3) p','Fokus ke foto, bukan popup.','Focus on photos, not popups.'],
+    ['#faq h2','Tanya Jawab','FAQ'],
+    ['details:nth-of-type(1) summary','Kapan rilis?','When is the release?'],
+    ['details:nth-of-type(1) p','Segera. Pantau hitung mundur di atas.','Soon. Watch the countdown above.'],
+    ['details:nth-of-type(2) summary','Gratis?','Is it free?'],
+    ['details:nth-of-type(2) p','Ya, gratis.','Yes, it is free.'],
+    ['details:nth-of-type(3) summary','Android versi berapa?','Which Android version?'],
+    ['details:nth-of-type(3) p','Android 8 ke atas.','Android 8 and up.']
+  ];
+  function setLang(l){
+    T.forEach(function(t){ var e = $(t[0]); if (e) e.textContent = t[l === 'en' ? 2 : 1]; });
+    document.documentElement.lang = l;
+    all('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.l === l); });
+  }
+  all('.lang button').forEach(function(b){ b.onclick = function(){ setLang(b.dataset.l); }; });
+  setLang('id');
+
+  var mb = $('#mb'), menu = $('#menu');
+  function openMenu(o){ menu.hidden = !o; mb.setAttribute('aria-expanded', o); }
+  mb.onclick = function(){ openMenu(menu.hidden); };
+  all('#menu a').forEach(function(a){ a.onclick = function(){ openMenu(false); }; });
+})();
+</script>
+
+<style>
+.cue i{width:54px;height:54px;color:var(--ink);border-color:var(--mute);background:linear-gradient(160deg,rgba(128,128,128,.28),rgba(128,128,128,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 7px rgba(128,128,128,.1)}
+.cue path{animation:turun 1.6s ease-in-out infinite}
+.cue path+path{animation-delay:.2s}
+@keyframes turun{0%,100%{opacity:.3;transform:translateY(-1.5px)}50%{opacity:1;transform:translateY(1.5px)}}
+@media(prefers-reduced-motion:reduce){.cue path{animation:none}}
+</style>
 </body>
 </html>
